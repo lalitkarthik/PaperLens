@@ -1,0 +1,57 @@
+# ── Python ─────────────────────────────────────────
+__pycache__/
+*.py[cod]
+*.egg-info/
+.pytest_cache/
+venv/
+.venv/
+env/
+
+# ── Secrets / environment ──────────────────────────
+.env
+.env.*
+!.env.example
+*.local
+
+# ── Node / Next.js ─────────────────────────────────
+node_modules/
+.next/
+out/
+.vercel
+
+# ── Logs ───────────────────────────────────────────
+*.log
+
+# ── OS / editors / local tooling ───────────────────
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/
+.cursor/
+.claude/
+.agents/
+.mcp.json
+
+# ── Playwright ─────────────────────────────────────
+.playwright/
+.playwright-mcp/
+test-results/
+playwright-report/
+
+# ── PDFs, images & generated data (kept out of git) ─
+*.pdf
+image/
+benchmark/data/pdfs/
+benchmark/results/
+benchmark/results.json
+benchmark/reports/benchmark_report.md
+benchmark/reports/metrics_summary.json
+benchmark/reports/rubric_scores.json
+
+# ── Local docs ─────────────────────────────────────
+docs/
+
+# ── Misc scratch ───────────────────────────────────
+test.py
+test.ipynb
+/output/

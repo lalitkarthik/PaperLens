@@ -1,0 +1,802 @@
+[
+  {
+    "id": "P001",
+    "title": "Attention Is All You Need",
+    "decision": "accept",
+    "venue": "NeurIPS 2017",
+    "topic": "NLP / Transformers",
+    "pdf_url": "https://arxiv.org/pdf/1706.03762.pdf"
+  },
+  {
+    "id": "P002",
+    "title": "BERT: Pre-training of Deep Bidirectional Transformers for Language Understanding",
+    "decision": "accept",
+    "venue": "NAACL 2019",
+    "topic": "NLP",
+    "pdf_url": "https://arxiv.org/pdf/1810.04805.pdf"
+  },
+  {
+    "id": "P003",
+    "title": "An Image is Worth 16x16 Words: Transformers for Image Recognition at Scale",
+    "decision": "accept",
+    "venue": "ICLR 2021",
+    "topic": "Computer Vision",
+    "pdf_url": "https://arxiv.org/pdf/2010.11929.pdf"
+  },
+  {
+    "id": "P004",
+    "title": "Language Models are Few-Shot Learners",
+    "decision": "accept",
+    "venue": "NeurIPS 2020",
+    "topic": "NLP / LLM",
+    "pdf_url": "https://arxiv.org/pdf/2005.14165.pdf"
+  },
+  {
+    "id": "P005",
+    "title": "Learning Transferable Visual Models From Natural Language Supervision",
+    "decision": "accept",
+    "venue": "ICML 2021",
+    "topic": "Multimodal",
+    "pdf_url": "https://arxiv.org/pdf/2103.00020.pdf"
+  },
+  {
+    "id": "P006",
+    "title": "LoRA: Low-Rank Adaptation of Large Language Models",
+    "decision": "accept",
+    "venue": "ICLR 2022",
+    "topic": "NLP / Fine-tuning",
+    "pdf_url": "https://arxiv.org/pdf/2106.09685.pdf"
+  },
+  {
+    "id": "P007",
+    "title": "Training language models to follow instructions with human feedback",
+    "decision": "accept",
+    "venue": "NeurIPS 2022",
+    "topic": "NLP / RLHF",
+    "pdf_url": "https://arxiv.org/pdf/2203.02155.pdf"
+  },
+  {
+    "id": "P008",
+    "title": "Chain-of-Thought Prompting Elicits Reasoning in Large Language Models",
+    "decision": "accept",
+    "venue": "NeurIPS 2022",
+    "topic": "NLP / Reasoning",
+    "pdf_url": "https://arxiv.org/pdf/2201.11903.pdf"
+  },
+  {
+    "id": "P009",
+    "title": "FlashAttention: Fast and Memory-Efficient Exact Attention with IO-Awareness",
+    "decision": "accept",
+    "venue": "NeurIPS 2022",
+    "topic": "NLP / Systems",
+    "pdf_url": "https://arxiv.org/pdf/2205.14135.pdf"
+  },
+  {
+    "id": "P010",
+    "title": "Direct Preference Optimization: Your Language Model is Secretly a Reward Model",
+    "decision": "accept",
+    "venue": "NeurIPS 2023",
+    "topic": "NLP / Alignment",
+    "pdf_url": "https://arxiv.org/pdf/2305.18290.pdf"
+  },
+  {
+    "id": "P011",
+    "title": "Retrieval-Augmented Generation for Knowledge-Intensive NLP Tasks",
+    "decision": "accept",
+    "venue": "NeurIPS 2020",
+    "topic": "NLP / RAG",
+    "pdf_url": "https://arxiv.org/pdf/2005.11401.pdf"
+  },
+  {
+    "id": "P012",
+    "title": "High-Resolution Image Synthesis with Latent Diffusion Models",
+    "decision": "accept",
+    "venue": "CVPR 2022",
+    "topic": "Computer Vision / Generative",
+    "pdf_url": "https://arxiv.org/pdf/2112.10752.pdf"
+  },
+  {
+    "id": "P013",
+    "title": "Segment Anything",
+    "decision": "accept",
+    "venue": "ICCV 2023",
+    "topic": "Computer Vision",
+    "pdf_url": "https://arxiv.org/pdf/2304.02643.pdf"
+  },
+  {
+    "id": "P014",
+    "title": "Denoising Diffusion Probabilistic Models",
+    "decision": "accept",
+    "venue": "NeurIPS 2020",
+    "topic": "Generative Models",
+    "pdf_url": "https://arxiv.org/pdf/2006.11239.pdf"
+  },
+  {
+    "id": "P015",
+    "title": "Mamba: Linear-Time Sequence Modeling with Selective State Spaces",
+    "decision": "accept",
+    "venue": "ICLR 2024",
+    "topic": "NLP / Architecture",
+    "pdf_url": "https://arxiv.org/pdf/2312.00752.pdf"
+  },
+  {
+    "id": "P016",
+    "title": "Finetuned Language Models Are Zero-Shot Learners",
+    "decision": "accept",
+    "venue": "ICLR 2022",
+    "topic": "NLP / Instruction Tuning",
+    "pdf_url": "https://arxiv.org/pdf/2109.01652.pdf"
+  },
+  {
+    "id": "P017",
+    "title": "Self-Instruct: Aligning Language Models with Self-Generated Instructions",
+    "decision": "accept",
+    "venue": "ACL 2023",
+    "topic": "NLP / Instruction Tuning",
+    "pdf_url": "https://arxiv.org/pdf/2212.10560.pdf"
+  },
+  {
+    "id": "P018",
+    "title": "Scaling Laws for Neural Language Models",
+    "decision": "accept",
+    "venue": "arXiv 2020",
+    "topic": "NLP / Scaling",
+    "pdf_url": "https://arxiv.org/pdf/2001.08361.pdf"
+  },
+  {
+    "id": "P019",
+    "title": "LLaMA: Open and Efficient Foundation Language Models",
+    "decision": "accept",
+    "venue": "arXiv 2023",
+    "topic": "NLP / LLM",
+    "pdf_url": "https://arxiv.org/pdf/2302.13971.pdf"
+  },
+  {
+    "id": "P020",
+    "title": "Proximal Policy Optimization Algorithms",
+    "decision": "accept",
+    "venue": "arXiv 2017",
+    "topic": "Reinforcement Learning",
+    "pdf_url": "https://arxiv.org/pdf/1707.06347.pdf"
+  },
+  {
+    "id": "P021",
+    "title": "Hierarchical Text-Conditional Image Generation with CLIP Diffusion Priors",
+    "decision": "accept",
+    "venue": "arXiv 2022",
+    "topic": "Multimodal / Generative",
+    "pdf_url": "https://arxiv.org/pdf/2204.06125.pdf"
+  },
+  {
+    "id": "P022",
+    "title": "Deep Residual Learning for Image Recognition",
+    "decision": "accept",
+    "venue": "CVPR 2016",
+    "topic": "Computer Vision",
+    "pdf_url": "https://arxiv.org/pdf/1512.03385.pdf"
+  },
+  {
+    "id": "P023",
+    "title": "Generative Adversarial Networks",
+    "decision": "accept",
+    "venue": "NeurIPS 2014",
+    "topic": "Generative Models",
+    "pdf_url": "https://arxiv.org/pdf/1406.2661.pdf"
+  },
+  {
+    "id": "P024",
+    "title": "Adam: A Method for Stochastic Optimization",
+    "decision": "accept",
+    "venue": "ICLR 2015",
+    "topic": "Optimization",
+    "pdf_url": "https://arxiv.org/pdf/1412.6980.pdf"
+  },
+  {
+    "id": "P025",
+    "title": "Dropout: A Simple Way to Prevent Neural Networks from Overfitting",
+    "decision": "accept",
+    "venue": "JMLR 2014",
+    "topic": "Regularization",
+    "pdf_url": "https://jmlr.org/papers/volume15/srivastava14a/srivastava14a.pdf"
+  },
+  {
+    "id": "P026",
+    "title": "Batch Normalization: Accelerating Deep Network Training by Reducing Internal Covariate Shift",
+    "decision": "accept",
+    "venue": "ICML 2015",
+    "topic": "Optimization / Training",
+    "pdf_url": "https://arxiv.org/pdf/1502.03167.pdf"
+  },
+  {
+    "id": "P027",
+    "title": "Playing Atari with Deep Reinforcement Learning",
+    "decision": "accept",
+    "venue": "NeurIPS Workshop 2013",
+    "topic": "Reinforcement Learning",
+    "pdf_url": "https://arxiv.org/pdf/1312.5602.pdf"
+  },
+  {
+    "id": "P028",
+    "title": "BLIP-2: Bootstrapping Language-Image Pre-training with Frozen Image Encoders and Large Language Models",
+    "decision": "accept",
+    "venue": "ICML 2023",
+    "topic": "Multimodal",
+    "pdf_url": "https://arxiv.org/pdf/2301.12597.pdf"
+  },
+  {
+    "id": "P029",
+    "title": "Contrastive Learning of Medical Visual Representations from Paired Images and Text",
+    "decision": "accept",
+    "venue": "MLHC 2022",
+    "topic": "Medical AI / Contrastive Learning",
+    "pdf_url": "https://arxiv.org/pdf/2010.00747.pdf"
+  },
+  {
+    "id": "P030",
+    "title": "Constitutional AI: Harmlessness from AI Feedback",
+    "decision": "accept",
+    "venue": "arXiv 2022",
+    "topic": "NLP / Alignment",
+    "pdf_url": "https://arxiv.org/pdf/2212.08073.pdf"
+  },
+  {
+    "id": "P031",
+    "title": "PaLM: Scaling Language Modeling with Pathways",
+    "decision": "accept",
+    "venue": "JMLR 2023",
+    "topic": "NLP / LLM",
+    "pdf_url": "https://arxiv.org/pdf/2204.02311.pdf"
+  },
+  {
+    "id": "P032",
+    "title": "DINO: Emerging Properties in Self-Supervised Vision Transformers",
+    "decision": "accept",
+    "venue": "ICCV 2021",
+    "topic": "Computer Vision / Self-Supervised",
+    "pdf_url": "https://arxiv.org/pdf/2104.14294.pdf"
+  },
+  {
+    "id": "P033",
+    "title": "Score-Based Generative Modeling through Stochastic Differential Equations",
+    "decision": "accept",
+    "venue": "ICLR 2021",
+    "topic": "Generative Models",
+    "pdf_url": "https://arxiv.org/pdf/2011.13456.pdf"
+  },
+  {
+    "id": "P034",
+    "title": "Masked Autoencoders Are Scalable Vision Learners",
+    "decision": "accept",
+    "venue": "CVPR 2022",
+    "topic": "Computer Vision / Self-Supervised",
+    "pdf_url": "https://arxiv.org/pdf/2111.06377.pdf"
+  },
+  {
+    "id": "P035",
+    "title": "LLaMA 2: Open Foundation and Fine-Tuned Chat Models",
+    "decision": "accept",
+    "venue": "arXiv 2023",
+    "topic": "NLP / LLM",
+    "pdf_url": "https://arxiv.org/pdf/2307.09288.pdf"
+  },
+  {
+    "id": "P036",
+    "title": "Whisper: Robust Speech Recognition via Large-Scale Weak Supervision",
+    "decision": "accept",
+    "venue": "ICML 2023",
+    "topic": "Speech / Audio",
+    "pdf_url": "https://arxiv.org/pdf/2212.04356.pdf"
+  },
+  {
+    "id": "P037",
+    "title": "Decision Transformer: Reinforcement Learning via Sequence Modeling",
+    "decision": "accept",
+    "venue": "NeurIPS 2021",
+    "topic": "Reinforcement Learning",
+    "pdf_url": "https://arxiv.org/pdf/2106.01345.pdf"
+  },
+  {
+    "id": "P038",
+    "title": "Reward is Enough",
+    "decision": "accept",
+    "venue": "Artificial Intelligence 2021",
+    "topic": "Reinforcement Learning / Theory",
+    "pdf_url": "https://arxiv.org/pdf/2111.09794.pdf"
+  },
+  {
+    "id": "P039",
+    "title": "Efficient Estimation of Word Representations in Vector Space",
+    "decision": "accept",
+    "venue": "ICLR 2013",
+    "topic": "NLP / Embeddings",
+    "pdf_url": "https://arxiv.org/pdf/1301.3781.pdf"
+  },
+  {
+    "id": "P040",
+    "title": "Mixtral of Experts",
+    "decision": "accept",
+    "venue": "arXiv 2024",
+    "topic": "NLP / LLM / MoE",
+    "pdf_url": "https://arxiv.org/pdf/2401.04088.pdf"
+  },
+  {
+    "id": "P041",
+    "title": "ImageNet Classification with Deep Convolutional Neural Networks",
+    "decision": "accept",
+    "venue": "NeurIPS 2012",
+    "topic": "Computer Vision",
+    "pdf_url": "https://proceedings.neurips.cc/paper_files/paper/2012/file/c399862d3b9d6b76c8436e924a68c45b-Paper.pdf"
+  },
+  {
+    "id": "P042",
+    "title": "U-Net: Convolutional Networks for Biomedical Image Segmentation",
+    "decision": "accept",
+    "venue": "MICCAI 2015",
+    "topic": "Computer Vision / Medical",
+    "pdf_url": "https://arxiv.org/pdf/1505.04597.pdf"
+  },
+  {
+    "id": "P043",
+    "title": "Improved Baselines with Momentum Contrastive Learning",
+    "decision": "accept",
+    "venue": "arXiv 2020",
+    "topic": "Computer Vision / Self-Supervised",
+    "pdf_url": "https://arxiv.org/pdf/2003.04297.pdf"
+  },
+  {
+    "id": "P044",
+    "title": "RoBERTa: A Robustly Optimized BERT Pretraining Approach",
+    "decision": "accept",
+    "venue": "arXiv 2019",
+    "topic": "NLP",
+    "pdf_url": "https://arxiv.org/pdf/1907.11692.pdf"
+  },
+  {
+    "id": "P045",
+    "title": "T5: Exploring the Limits of Transfer Learning with a Unified Text-to-Text Transformer",
+    "decision": "accept",
+    "venue": "JMLR 2020",
+    "topic": "NLP",
+    "pdf_url": "https://arxiv.org/pdf/1910.10683.pdf"
+  },
+  {
+    "id": "P046",
+    "title": "DALL-E: Zero-Shot Text-to-Image Generation",
+    "decision": "accept",
+    "venue": "ICML 2021",
+    "topic": "Multimodal / Generative",
+    "pdf_url": "https://arxiv.org/pdf/2102.12092.pdf"
+  },
+  {
+    "id": "P047",
+    "title": "Swin Transformer: Hierarchical Vision Transformer using Shifted Windows",
+    "decision": "accept",
+    "venue": "ICCV 2021",
+    "topic": "Computer Vision",
+    "pdf_url": "https://arxiv.org/pdf/2103.14030.pdf"
+  },
+  {
+    "id": "P048",
+    "title": "SimCLR: A Simple Framework for Contrastive Learning of Visual Representations",
+    "decision": "accept",
+    "venue": "ICML 2020",
+    "topic": "Computer Vision / Self-Supervised",
+    "pdf_url": "https://arxiv.org/pdf/2002.05709.pdf"
+  },
+  {
+    "id": "P049",
+    "title": "AlphaFold2: Highly accurate protein structure prediction with AlphaFold",
+    "decision": "accept",
+    "venue": "Nature 2021",
+    "topic": "Bioinformatics / Protein Structure",
+    "pdf_url": "https://www.nature.com/articles/s41586-021-03819-2.pdf"
+  },
+  {
+    "id": "P050",
+    "title": "Toolformer: Language Models Can Teach Themselves to Use Tools",
+    "decision": "accept",
+    "venue": "NeurIPS 2023",
+    "topic": "NLP / Tool Use",
+    "pdf_url": "https://arxiv.org/pdf/2302.04761.pdf"
+  },
+  {
+    "id": "P051",
+    "title": "Modelling Microbial Communities with Graph Neural Networks",
+    "decision": "reject",
+    "venue": "ICLR 2024 (Rejected)",
+    "topic": "Graph Neural Networks / Biology",
+    "pdf_url": "https://openreview.net/pdf?id=cXs5md5wAq"
+  },
+  {
+    "id": "P052",
+    "title": "Neural Evolutionary Kernel Method for Evolutionary PDEs",
+    "decision": "reject",
+    "venue": "ICLR 2024 (Rejected)",
+    "topic": "Neural PDEs / Scientific ML",
+    "pdf_url": "https://openreview.net/pdf?id=kKRbAY4CXv"
+  },
+  {
+    "id": "P053",
+    "title": "PINNacle: A Comprehensive Benchmark of Physics-Informed Neural Networks",
+    "decision": "reject",
+    "venue": "ICLR 2024 (Rejected)",
+    "topic": "Physics-Informed Neural Networks",
+    "pdf_url": "https://openreview.net/pdf?id=ApjY32f3Xr"
+  },
+  {
+    "id": "P054",
+    "title": "Farzi Data: Autoregressive Data Distillation",
+    "decision": "reject",
+    "venue": "ICLR 2024 (Rejected)",
+    "topic": "Data Distillation",
+    "pdf_url": "https://openreview.net/pdf?id=H9DYMIpz9c"
+  },
+  {
+    "id": "P055",
+    "title": "BATTLE: Behaviour-Oriented Adversarial Attacks against Deep Reinforcement Learning",
+    "decision": "reject",
+    "venue": "ICLR 2024 (Rejected)",
+    "topic": "Reinforcement Learning / Adversarial",
+    "pdf_url": "https://openreview.net/pdf?id=rp5vfyp5Np"
+  },
+  {
+    "id": "P056",
+    "title": "Understanding Large Language Models Through the Lens of Dataset Generation",
+    "decision": "reject",
+    "venue": "ICLR 2024 (Rejected)",
+    "topic": "NLP / LLM Analysis",
+    "pdf_url": "https://openreview.net/pdf?id=miGpIhquyB"
+  },
+  {
+    "id": "P057",
+    "title": "Ask Again, Then Fail: Large Language Models Vacillations in Judgement",
+    "decision": "reject",
+    "venue": "ICLR 2024 (Rejected)",
+    "topic": "NLP / LLM Robustness",
+    "pdf_url": "https://openreview.net/pdf?id=9ceadCJY4B"
+  },
+  {
+    "id": "P058",
+    "title": "Do Current Large Language Models Master Adequate Clinical Knowledge?",
+    "decision": "reject",
+    "venue": "ICLR 2024 (Rejected)",
+    "topic": "NLP / Medical AI",
+    "pdf_url": "https://openreview.net/pdf?id=gYcft1HIaU"
+  },
+  {
+    "id": "P059",
+    "title": "Simultaneous Generation and Improvement: A Unified RL Paradigm for FJSP Optimization",
+    "decision": "reject",
+    "venue": "ICLR 2024 (Rejected)",
+    "topic": "Reinforcement Learning / Scheduling",
+    "pdf_url": "https://openreview.net/pdf?id=10eQ4Cfh8p"
+  },
+  {
+    "id": "P060",
+    "title": "Model-Agnostic Shift-Equivariant Downsampling",
+    "decision": "reject",
+    "venue": "ICLR 2024 (Rejected)",
+    "topic": "Computer Vision / Equivariance",
+    "pdf_url": "https://openreview.net/pdf?id=BQvbL2sFQx"
+  },
+  {
+    "id": "P061",
+    "title": "Amplifying Training Data Exposure through Fine-Tuning with Pseudo-Labeled Memberships",
+    "decision": "reject",
+    "venue": "ICLR 2024 (Rejected)",
+    "topic": "Privacy / Security",
+    "pdf_url": "https://openreview.net/pdf?id=jx6njBKH8E"
+  },
+  {
+    "id": "P062",
+    "title": "FairPATE: Exposing the Pareto Frontier of Fairness, Privacy, Accuracy, and Coverage",
+    "decision": "reject",
+    "venue": "ICLR 2024 (Rejected)",
+    "topic": "Fairness / Privacy",
+    "pdf_url": "https://openreview.net/pdf?id=rGvDRT4Z60"
+  },
+  {
+    "id": "P063",
+    "title": "Deep Network Partition Density Exhibits Double Descent",
+    "decision": "reject",
+    "venue": "ICLR 2024 (Rejected)",
+    "topic": "Theory / Generalization",
+    "pdf_url": "https://openreview.net/pdf?id=cQgjz0mf0r"
+  },
+  {
+    "id": "P064",
+    "title": "Instruct2Act: Mapping Multi-modality Instructions to Robotic Arm Actions",
+    "decision": "reject",
+    "venue": "ICLR 2024 (Rejected)",
+    "topic": "Robotics / Multimodal",
+    "pdf_url": "https://openreview.net/pdf?id=JWrl5pJCnl"
+  },
+  {
+    "id": "P065",
+    "title": "Beyond Disentanglement: On the Orthogonality of Learned Representations",
+    "decision": "reject",
+    "venue": "ICLR 2024 (Rejected)",
+    "topic": "Representation Learning",
+    "pdf_url": "https://openreview.net/pdf?id=jUNSBetmAo"
+  },
+  {
+    "id": "P066",
+    "title": "Directional Rank Reduction for Backdoor Defense",
+    "decision": "reject",
+    "venue": "ICLR 2024 (Rejected)",
+    "topic": "Security / Backdoor Defense",
+    "pdf_url": "https://openreview.net/pdf?id=7QlKLvfVge"
+  },
+  {
+    "id": "P067",
+    "title": "Visuo-emotional Perception and Human Cognition to Engineer Content-generation Using Generative AI",
+    "decision": "reject",
+    "venue": "ICLR 2024 (Rejected)",
+    "topic": "Multimodal / Cognitive AI",
+    "pdf_url": "https://openreview.net/pdf?id=eR4W9tnJoZ"
+  },
+  {
+    "id": "P068",
+    "title": "Automated Theorem Proving with Transformers",
+    "decision": "reject",
+    "venue": "ICLR 2023 (Rejected)",
+    "topic": "NLP / Formal Reasoning",
+    "pdf_url": "https://openreview.net/pdf?id=PF6KggBG67z"
+  },
+  {
+    "id": "P069",
+    "title": "Predicting Long-Term Citations from Short-Term Language Model Feedback",
+    "decision": "reject",
+    "venue": "ICLR 2023 (Rejected)",
+    "topic": "NLP / Scientometrics",
+    "pdf_url": "https://openreview.net/pdf?id=8CAWDKB06r6"
+  },
+  {
+    "id": "P070",
+    "title": "On the Expressive Power of Geometric Graph Neural Networks",
+    "decision": "reject",
+    "venue": "ICLR 2023 (Rejected)",
+    "topic": "Graph Neural Networks / Theory",
+    "pdf_url": "https://openreview.net/pdf?id=RXWZ9hMTsF"
+  },
+  {
+    "id": "P071",
+    "title": "Continual Learning via Sequential Function-Space Variational Inference",
+    "decision": "reject",
+    "venue": "ICLR 2023 (Rejected)",
+    "topic": "Continual Learning / Bayesian",
+    "pdf_url": "https://openreview.net/pdf?id=xrz0o82V8O"
+  },
+  {
+    "id": "P072",
+    "title": "Graph Neural Networks for Heterogeneous Graphs with Missing Node Features",
+    "decision": "reject",
+    "venue": "ICLR 2023 (Rejected)",
+    "topic": "Graph Neural Networks",
+    "pdf_url": "https://openreview.net/pdf?id=HmgBTXaovUe"
+  },
+  {
+    "id": "P073",
+    "title": "Probabilistic Contrastive Learning for Domain Adaptation",
+    "decision": "reject",
+    "venue": "ICLR 2023 (Rejected)",
+    "topic": "Computer Vision / Domain Adaptation",
+    "pdf_url": "https://openreview.net/pdf?id=CWXM7EsqhVS"
+  },
+  {
+    "id": "P074",
+    "title": "Faster Causal Attention over Large Sequences Through Sparse Flash Attention",
+    "decision": "reject",
+    "venue": "ICLR 2023 (Rejected)",
+    "topic": "NLP / Efficient Attention",
+    "pdf_url": "https://openreview.net/pdf?id=xWpzf5_nfZQ"
+  },
+  {
+    "id": "P075",
+    "title": "Efficient Transformers with Dynamic Token Pooling",
+    "decision": "reject",
+    "venue": "ICLR 2023 (Rejected)",
+    "topic": "NLP / Efficient Transformers",
+    "pdf_url": "https://openreview.net/pdf?id=N7A7GpMh6r"
+  },
+  {
+    "id": "P076",
+    "title": "Reward Model Ensemble for Robust Preference Learning",
+    "decision": "reject",
+    "venue": "ICLR 2024 (Rejected)",
+    "topic": "NLP / RLHF",
+    "pdf_url": "https://openreview.net/pdf?id=sXoDVrjXwz"
+  },
+  {
+    "id": "P077",
+    "title": "Mixture of Experts with Expert Choice Routing",
+    "decision": "accept",
+    "venue": "NeurIPS 2022",
+    "topic": "NLP / MoE",
+    "pdf_url": "https://arxiv.org/pdf/2202.09368.pdf"
+  },
+  {
+    "id": "P078",
+    "title": "Codex: Evaluating Large Language Models Trained on Code",
+    "decision": "accept",
+    "venue": "arXiv 2021",
+    "topic": "NLP / Code Generation",
+    "pdf_url": "https://arxiv.org/pdf/2107.03374.pdf"
+  },
+  {
+    "id": "P079",
+    "title": "PaLM 2 Technical Report",
+    "decision": "accept",
+    "venue": "arXiv 2023",
+    "topic": "NLP / LLM",
+    "pdf_url": "https://arxiv.org/pdf/2305.10403.pdf"
+  },
+  {
+    "id": "P080",
+    "title": "Gemini: A Family of Highly Capable Multimodal Models",
+    "decision": "accept",
+    "venue": "arXiv 2023",
+    "topic": "Multimodal / LLM",
+    "pdf_url": "https://arxiv.org/pdf/2312.11805.pdf"
+  },
+  {
+    "id": "P081",
+    "title": "Sparks of Artificial General Intelligence: Early experiments with GPT-4",
+    "decision": "accept",
+    "venue": "arXiv 2023",
+    "topic": "NLP / LLM Evaluation",
+    "pdf_url": "https://arxiv.org/pdf/2303.12528.pdf"
+  },
+  {
+    "id": "P082",
+    "title": "Neural Machine Translation by Jointly Learning to Align and Translate",
+    "decision": "accept",
+    "venue": "ICLR 2015",
+    "topic": "NLP / Machine Translation",
+    "pdf_url": "https://arxiv.org/pdf/1409.0473.pdf"
+  },
+  {
+    "id": "P083",
+    "title": "XLNet: Generalized Autoregressive Pretraining for Language Understanding",
+    "decision": "accept",
+    "venue": "NeurIPS 2019",
+    "topic": "NLP",
+    "pdf_url": "https://arxiv.org/pdf/1906.08237.pdf"
+  },
+  {
+    "id": "P084",
+    "title": "ELECTRA: Pre-training Text Encoders as Discriminators Rather Than Generators",
+    "decision": "accept",
+    "venue": "ICLR 2020",
+    "topic": "NLP",
+    "pdf_url": "https://arxiv.org/pdf/2003.10555.pdf"
+  },
+  {
+    "id": "P085",
+    "title": "DeBERTa: Decoding-enhanced BERT with Disentangled Attention",
+    "decision": "accept",
+    "venue": "ICLR 2021",
+    "topic": "NLP",
+    "pdf_url": "https://arxiv.org/pdf/2006.03654.pdf"
+  },
+  {
+    "id": "P086",
+    "title": "Implicit Neural Representations with Periodic Activation Functions",
+    "decision": "accept",
+    "venue": "NeurIPS 2020",
+    "topic": "Neural Representations",
+    "pdf_url": "https://arxiv.org/pdf/2006.09661.pdf"
+  },
+  {
+    "id": "P087",
+    "title": "NeRF: Representing Scenes as Neural Radiance Fields for View Synthesis",
+    "decision": "accept",
+    "venue": "ECCV 2020",
+    "topic": "Computer Vision / 3D",
+    "pdf_url": "https://arxiv.org/pdf/2003.08934.pdf"
+  },
+  {
+    "id": "P088",
+    "title": "Soft Actor-Critic: Off-Policy Maximum Entropy Deep Reinforcement Learning",
+    "decision": "accept",
+    "venue": "ICML 2018",
+    "topic": "Reinforcement Learning",
+    "pdf_url": "https://arxiv.org/pdf/1801.01290.pdf"
+  },
+  {
+    "id": "P089",
+    "title": "IMPALA: Scalable Distributed Deep-RL with Importance Weighted Actor-Learner Architectures",
+    "decision": "accept",
+    "venue": "ICML 2018",
+    "topic": "Reinforcement Learning",
+    "pdf_url": "https://arxiv.org/pdf/1802.01561.pdf"
+  },
+  {
+    "id": "P090",
+    "title": "Object Detection with Transformers (DETR)",
+    "decision": "accept",
+    "venue": "ECCV 2020",
+    "topic": "Computer Vision / Object Detection",
+    "pdf_url": "https://arxiv.org/pdf/2005.12872.pdf"
+  },
+  {
+    "id": "P091",
+    "title": "Toward a Universal Decoder for Large Language Model Generation",
+    "decision": "reject",
+    "venue": "ICLR 2024 (Rejected)",
+    "topic": "NLP / Decoding",
+    "pdf_url": "https://openreview.net/pdf?id=TMcJMEJJLR"
+  },
+  {
+    "id": "P092",
+    "title": "From Pixels to UI Actions: Learning to Follow Instructions via Graphical User Interfaces",
+    "decision": "reject",
+    "venue": "ICLR 2024 (Rejected)",
+    "topic": "Multimodal / GUI Agents",
+    "pdf_url": "https://openreview.net/pdf?id=3PcFZBjPiz"
+  },
+  {
+    "id": "P093",
+    "title": "GraphRNN: Generating Realistic Graphs with Deep Auto-regressive Model",
+    "decision": "reject",
+    "venue": "ICLR 2023 (Rejected)",
+    "topic": "Graph Generation",
+    "pdf_url": "https://openreview.net/pdf?id=0gxhG2BVgqY"
+  },
+  {
+    "id": "P094",
+    "title": "Calibration of Large Language Models Using Their Generations",
+    "decision": "reject",
+    "venue": "ICLR 2024 (Rejected)",
+    "topic": "NLP / Calibration",
+    "pdf_url": "https://openreview.net/pdf?id=GBbQHMLCVY"
+  },
+  {
+    "id": "P095",
+    "title": "On the Convergence of Shallow Neural Networks Under Low-Rank Constraints",
+    "decision": "reject",
+    "venue": "ICLR 2024 (Rejected)",
+    "topic": "Theory / Convergence",
+    "pdf_url": "https://openreview.net/pdf?id=MV1X5LkBSa"
+  },
+  {
+    "id": "P096",
+    "title": "Multi-Modal Instruction Tuning with Conditional Fine-Tuning",
+    "decision": "reject",
+    "venue": "ICLR 2024 (Rejected)",
+    "topic": "Multimodal / Instruction Tuning",
+    "pdf_url": "https://openreview.net/pdf?id=jnzEhFxkNu"
+  },
+  {
+    "id": "P097",
+    "title": "Semi-Supervised Audio-Visual Sound Source Localization",
+    "decision": "reject",
+    "venue": "ICLR 2024 (Rejected)",
+    "topic": "Audio-Visual / Localization",
+    "pdf_url": "https://openreview.net/pdf?id=fzsPpX8Ynr"
+  },
+  {
+    "id": "P098",
+    "title": "Efficient Federated Learning over Multiple Access Channels",
+    "decision": "reject",
+    "venue": "ICLR 2024 (Rejected)",
+    "topic": "Federated Learning / Communications",
+    "pdf_url": "https://openreview.net/pdf?id=w3YZ9MSlBu"
+  },
+  {
+    "id": "P099",
+    "title": "Improving Code Generation with Grammar-Constrained Decoding",
+    "decision": "reject",
+    "venue": "ICLR 2024 (Rejected)",
+    "topic": "NLP / Code Generation",
+    "pdf_url": "https://openreview.net/pdf?id=iJC0hPfxRm"
+  },
+  {
+    "id": "P100",
+    "title": "OmniObject3D: Large-Vocabulary 3D Object Dataset for Realistic Perception",
+    "decision": "reject",
+    "venue": "ICLR 2024 (Rejected)",
+    "topic": "Computer Vision / 3D",
+    "pdf_url": "https://openreview.net/pdf?id=kKMGBKxfmCM"
+  }
+]

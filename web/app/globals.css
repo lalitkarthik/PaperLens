@@ -1,0 +1,199 @@
+@import "tailwindcss";
+
+/* ------------------------------------------------------------------ */
+/* PaperLens — Apple-Glass light theme. Soft blue accent (#4F8EF7) on   */
+/* a light grid background, solid white glass cards. Variable NAMES are */
+/* kept (incl. the legacy --lime) so components need no rename; only     */
+/* their VALUES changed from the old acid-lime/black scheme.            */
+/* ------------------------------------------------------------------ */
+
+:root {
+  color-scheme: light;
+
+  --bg: #f6f8fc;
+  --bg-2: #ffffff;
+  --fg: #1e293b;
+  --fg-muted: #64748b;
+  --fg-dim: #94a3b8;
+
+  /* accent — kept the --lime name the components reference; value is now blue */
+  --lime: #4f8ef7;
+  --lime-2: #3778f2;
+  --lime-dim: #60a5fa;
+  --on-lime: #ffffff;
+  --accent-soft: rgba(79, 142, 247, 0.12);
+  --accent-glow: rgba(79, 142, 247, 0.28);
+
+  --line: rgba(79, 142, 247, 0.14);
+  --line-soft: rgba(15, 23, 42, 0.08);
+
+  --glass: #ffffff;
+  --glass-2: #f4f7fe;
+  --glass-border: #e8edf5;
+  --glass-highlight: rgba(255, 255, 255, 0.7);
+
+  --green: #16a34a;
+  --amber: #f59e0b;
+  --red: #ef4444;
+}
+
+@theme inline {
+  --color-bg: var(--bg);
+  --color-fg: var(--fg);
+  --color-lime: var(--lime);
+  --font-sans: var(--font-sans);
+  --font-mono: var(--font-mono);
+}
+
+body {
+  background: var(--bg);
+  color: var(--fg);
+  font-family: var(--font-sans), "Inter", ui-sans-serif, system-ui, sans-serif;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+/* fixed, non-scrolling light grid wash — pointer-events none, GPU-cheap */
+body::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  background-image:
+    linear-gradient(rgba(79, 142, 247, 0.035) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(79, 142, 247, 0.035) 1px, transparent 1px);
+  background-size: 26px 26px;
+}
+
+/* ---- glass surfaces (solid white on light) ---------------------- */
+.glass {
+  position: relative;
+  background: var(--glass);
+  border: 1px solid var(--glass-border);
+  border-radius: 18px;
+  box-shadow: 0 8px 24px rgba(15, 23, 42, 0.05);
+}
+.glass-2 {
+  position: relative;
+  background: var(--glass-2);
+  border: 1px solid var(--glass-border);
+  border-radius: 14px;
+  box-shadow: 0 1px 2px rgba(15, 23, 42, 0.04);
+}
+
+/* corner-radius system: surfaces 14-18px, controls pill, inputs 12px */
+
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  border-radius: 999px;
+  font-weight: 600;
+  font-size: 14px;
+  padding: 10px 18px;
+  transition:
+    transform 0.12s cubic-bezier(0.16, 1, 0.3, 1),
+    filter 0.15s ease,
+    border-color 0.15s ease,
+    color 0.15s ease;
+  cursor: pointer;
+  white-space: nowrap;
+}
+.btn:active {
+  transform: translateY(1px) scale(0.99);
+}
+.btn-primary {
+  background: var(--lime);
+  color: var(--on-lime);
+  box-shadow: 0 6px 16px rgba(79, 142, 247, 0.28);
+}
+.btn-primary:hover {
+  filter: brightness(1.05);
+}
+.btn-primary:disabled {
+  background: #e2e8f0;
+  color: var(--fg-dim);
+  box-shadow: none;
+  cursor: not-allowed;
+  filter: none;
+}
+.btn-ghost {
+  background: #ffffff;
+  color: var(--fg);
+  border: 1px solid var(--glass-border);
+}
+.btn-ghost:hover {
+  border-color: var(--lime);
+  color: var(--lime);
+}
+
+.badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  padding: 4px 11px;
+  border-radius: 999px;
+  font-size: 12px;
+  font-weight: 600;
+  border: 1px solid var(--glass-border);
+  background: #ffffff;
+}
+
+.dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  flex: none;
+}
+
+@keyframes pulse {
+  0%, 100% { opacity: 1; transform: scale(1); }
+  50% { opacity: 0.4; transform: scale(0.82); }
+}
+.pulse { animation: pulse 1.5s ease-in-out infinite; }
+
+@keyframes spin { to { transform: rotate(360deg); } }
+.spin { animation: spin 0.75s linear infinite; }
+
+.mono { font-family: var(--font-mono), ui-monospace, monospace; }
+
+input,
+select,
+textarea {
+  background: #ffffff;
+  border: 1px solid var(--glass-border);
+  border-radius: 12px;
+  color: var(--fg);
+  padding: 10px 13px;
+  font-size: 14px;
+  width: 100%;
+  transition: border-color 0.15s ease, box-shadow 0.15s ease;
+}
+input::placeholder,
+textarea::placeholder {
+  color: var(--fg-dim);
+}
+input:focus,
+select:focus,
+textarea:focus {
+  outline: none;
+  border-color: var(--lime);
+  box-shadow: 0 0 0 3px var(--accent-soft);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .pulse,
+  .spin {
+    animation: none !important;
+  }
+}
+
+::-webkit-scrollbar { width: 10px; height: 10px; }
+::-webkit-scrollbar-track { background: transparent; }
+::-webkit-scrollbar-thumb {
+  background: rgba(148, 163, 184, 0.35);
+  border-radius: 8px;
+}
+::-webkit-scrollbar-thumb:hover { background: rgba(79, 142, 247, 0.4); }
