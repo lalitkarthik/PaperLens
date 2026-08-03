@@ -22,6 +22,21 @@ out/
 # ── Logs ───────────────────────────────────────────
 *.log
 
+# ── LaTeX build artifacts (docs/ ships .tex + .pdf only) ──
+*.aux
+*.out
+*.toc
+*.lof
+*.lot
+*.fls
+*.fdb_latexmk
+*.synctex.gz
+*.bbl
+*.blg
+*.nav
+*.snm
+*.vrb
+
 # ── OS / editors / local tooling ───────────────────
 .DS_Store
 Thumbs.db
@@ -40,6 +55,8 @@ playwright-report/
 
 # ── PDFs, images & generated data (kept out of git) ─
 *.pdf
+# the handbook + report are deliverables, not build output
+!docs/*.pdf
 image/
 benchmark/data/pdfs/
 benchmark/results/
@@ -49,7 +66,8 @@ benchmark/reports/metrics_summary.json
 benchmark/reports/rubric_scores.json
 
 # ── Local docs ─────────────────────────────────────
-docs/
+# agent plans & design specs — internal scratch
+docs/superpowers/
 
 # ── Misc scratch ───────────────────────────────────
 test.py
