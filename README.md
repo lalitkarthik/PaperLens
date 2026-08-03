@@ -1,7 +1,7 @@
 # PaperLens
 
 **PaperLens** is an AI-powered academic paper reviewer. Upload a PDF and it ingests
-the paper into a local retrieval index, simulates a panel of reviewer personas that
+the paper into a retrieval index, simulates a panel of reviewer personas that
 critique it over traceable retrieval, fact-checks the paper's claims against the web,
 and returns a publishability verdict with concrete suggestions.
 
@@ -15,25 +15,23 @@ can see *why* the reviewers reached their verdict, not just the verdict.
 ```mermaid
 flowchart LR
     U["User"] --> FE["Next.js frontend (web/)"]
-    FE -- "REST: /analyze /runs /traces /eval" --> API["FastAPI backend"]
+    FE -- "REST: /analyze · /runs · /runs/:id · /runs/:id/traces" --> API["FastAPI backend"]
     API --> PIPE["LangGraph pipeline"]
 
     PIPE --> EMB["bge-m3 embeddings — local, CPU"]
     PIPE --> DB[("Supabase Postgres + pgvector")]
     DB --> RR["Cohere rerank-v3.5"]
-    PIPE --> GROQ["Groq pool — llama-3.3-70b, qwen3.6-27b"]
-    PIPE --> GEM["Gemini pool — 2.5 Flash"]
+    PIPE --> GROQ["Groq — llama-3.3-70b, qwen3.6-27b"]
+    PIPE --> GEM["Gemini 2.5 Flash"]
     PIPE --> SR["Web search — Tavily, ArXiv, Scholar"]
-
-    API --> EVAL["RAGAS eval — faithfulness, answer relevancy"]
-    EVAL --> DB
 ```
 
-The backend is a FastAPI service that runs long reviews as background tasks; the
-frontend polls run status and streams retrieval activity while the pipeline works.
-LLM traffic is spread across **two key pools** (Groq + Gemini) with per-key rate
-limiters and self-healing quarantine of dead keys, so one throttled/blocked account
-can't stall a run.
+The backend is a FastAPI service that runs long reviews as `BackgroundTasks`, writing
+status and traces to Postgres as it goes. The frontend polls `GET /runs/{id}` and
+`GET /runs/{id}/traces`, so the processing screen shows real retrieval activity
+instead of a spinner. Each LLM call names a `(provider, model)` pair and is paced by
+a rate limiter with SDK-level backoff, since both providers are used on their free
+tiers.
 
 ---
 
@@ -41,7 +39,7 @@ can't stall a run.
 
 ```mermaid
 flowchart TD
-    A["Upload PDF"] --> B["Ingest — parse (PyMuPDF + OCR fallback) → chunk → bge-m3 embed → pgvector"]
+    A["Upload PDF"] --> B["Ingest — parse (pymupdf4llm + OCR fallback) → chunk → bge-m3 embed → pgvector"]
     B --> QA
     B --> FC
 
@@ -64,47 +62,57 @@ flowchart TD
     Q7 --> M["Combine results"]
     F3 --> M
     M --> DONE["Verdict + fact score + suggestions"]
-    DONE -. on demand .-> RAGAS["RAGAS eval"]
 ```
 
-The two branches run **in parallel** via LangGraph and merge into a single
-`PaperReview`. Ingestion happens once per run; every agent afterwards retrieves by
-`paper_id`.
+The two branches fan out from `START` **in parallel** via LangGraph
+([`core/pipeline.py`](paperlens/app/core/pipeline.py)) and join at
+`combine_results_node`. Ingestion happens once per run; every agent afterwards
+retrieves by `paper_id`.
 
 ---
 
 ## The agents
 
-The **QA branch** ([`paperlens/app/agents/persona.py`](paperlens/app/agents/persona.py),
-[`answer.py`](paperlens/app/agents/answer.py)):
+The **QA branch** ([`agents/persona.py`](paperlens/app/agents/persona.py),
+[`answer.py`](paperlens/app/agents/answer.py)) is two sub-graphs chained by
+[`critic.py`](paperlens/app/agents/critic.py) — `generate_questions` → `generate_answers`:
 
 | Agent | Role |
 | --- | --- |
 | **Reviewer personas** | Generate N distinct reviewer specialisations for the topic, each with prior personas in context so no two overlap. |
 | **Question generator** | One review question per `(reviewer, section)` pair in a single call. |
-| **Sub-query decomposer** | Breaks each question into ~3 atomic YES/NO sub-queries — binary probes retrieve sharper chunks than open questions. |
+| **Sub-query decomposer** | Breaks each question into 3 atomic YES/NO sub-queries — binary probes retrieve sharper chunks than open questions. |
 | **Answerer** | Answers all sub-queries of a question in **one batched call** over hybrid retrieval, strictly grounded in the retrieved context. |
 | **Compiler** | Synthesises the YES/NO evidence into a concise prose answer per question (binary evidence → synthesis reduces hallucination). |
 | **Critic** | Turns each reviewer's `(question, answer)` set into a `{publishability, suggestions}` assessment. |
 | **Summary** | Aggregates all reviewers into one final verdict + unified suggestions. |
 
 The **fact-check branch** ([`agents/checker.py`](paperlens/app/agents/checker.py)) runs
-as a LangGraph loop: extract 5 key claims via RAG → search (Tavily primary, ArXiv +
-Google Scholar as top-up) → score each claim 1–5 on a Likert scale against the
-evidence. Claims with no evidence are excluded from the mean rather than scored 0;
-`is_factual = average > 3`.
+as a LangGraph loop (`paper_parser` → `parse_claims` → `generate_query` → `search_web`
+→ `verify_claim`, looping until every claim is scored): extract the 5 most important
+claims via RAG → search (Tavily primary, ArXiv + Google Scholar as top-up) → score each
+claim 1–5 on a Likert scale against the evidence. Claims with no evidence are excluded
+from the mean rather than scored 0; `is_factual = average > 3`.
 
 ### Model routing
 
-Per-task routing lives in [`config/models.py`](paperlens/app/config/models.py):
+Per-task routing lives in [`config/models.py`](paperlens/app/config/models.py)
+(`TASK_MODELS`, plus `ANSWERER_MODEL` / `COMPILER_MODEL`), resolved per call by
+`chat.llm_for(task)`:
 
 | Task | Model | Provider |
 | --- | --- | --- |
-| Reviewer personas, critic, summary | `gemini-2.5-flash` | Gemini |
+| Reviewer personas | `gemini-2.5-flash` | Gemini |
 | Question / sub-query generation | `qwen3.6-27b` (reasoning off) | Groq |
-| Answerer + compiler (grounding) | `llama-3.3-70b-versatile` | Groq |
+| Answerer — binary YES/NO grounding | `llama-3.3-70b-versatile` | Groq |
+| Compiler — prose synthesis | `llama-3.3-70b-versatile` | Groq |
+| Critic | `gemini-2.5-flash` | Gemini |
+| Summary / final verdict | `gemini-2.5-flash` | Gemini |
 | Fact-check Likert scorer | `llama-3.3-70b-versatile` | Groq |
-| RAGAS judge | `llama-3.3-70b-versatile` | Groq |
+
+`qwen3.6-27b` is a reasoning model, so it is invoked with `reasoning_effort="none"` —
+otherwise it leaks `<think>` blocks that break JSON parsing. Gemini 2.5 Flash is
+likewise run with `thinking_budget=0` for clean, fast structured output.
 
 ---
 
@@ -112,20 +120,16 @@ Per-task routing lives in [`config/models.py`](paperlens/app/config/models.py):
 
 - **Parsing** — `pymupdf4llm` renders each page to markdown (preserving reading order,
   headings and tables); pages with little/no text fall back to Tesseract OCR.
+  A `docling` backend is available behind `PARSER_BACKEND=docling`.
 - **Chunking** — heading-aware, ~512 tokens with 64-token overlap.
 - **Embeddings** — `BAAI/bge-m3` (1024-dim), run locally on CPU (no API cost).
 - **Store** — Supabase Postgres + `pgvector`; a `hybrid_search` RPC fuses dense
-  vector similarity with BM25 lexical search via Reciprocal Rank Fusion.
-- **Rerank** — the top candidates are reranked with **Cohere `rerank-v3.5`**, keeping
-  the best 5.
-- **Traces** — every retrieval (query, sub-query, chunk ids, ranks, latency, answer)
-  is written to `retrieval_traces`, which the UI surfaces live and after the run.
-
-## Evaluation (RAGAS)
-
-On demand, a run's compiler traces (question → retrieved chunks → answer) are scored
-with **faithfulness** and **answer relevancy** ([`eval/ragas_eval.py`](paperlens/app/eval/ragas_eval.py)),
-judged by Groq `llama-3.3-70b` with bge-m3 embeddings, and stored in the `evals` table.
+  vector similarity with lexical search via Reciprocal Rank Fusion, returning 20
+  candidates.
+- **Rerank** — candidates are reranked with **Cohere `rerank-v3.5`**, keeping the best
+  5. If the rerank call fails, the RRF order is used as-is.
+- **Traces** — every retrieval (query, sub-query, chunk ids, latency, answer) is
+  written to `retrieval_traces`, which the UI surfaces live and after the run.
 
 ---
 
@@ -181,20 +185,32 @@ To drive the real backend instead of demo data, set `NEXT_PUBLIC_DEMO_MODE=0` (a
 
 ---
 
+## API
+
+| Method | Endpoint | Purpose |
+| --- | --- | --- |
+| `GET` | `/health` | Readiness + which required env vars are missing. |
+| `POST` | `/analyze` | Multipart PDF upload (max 25 MB) → `{run_id, status}`. |
+| `GET` | `/runs?limit=` | Recent runs. |
+| `GET` | `/runs/{id}` | Run status, verdict, fact score, suggestions, token usage. |
+| `DELETE` | `/runs/{id}` | Delete a run. |
+| `GET` | `/runs/{id}/traces` | Retrieval traces for the run. |
+
+---
+
 ## Environment variables
 
-See [`.env.example`](.env.example). Keys are pooled — each variable takes a
-comma-separated list, one key per **separate account** (free-tier limits are per
-account, so the aggregate ceiling scales with the pool).
+See [`.env.example`](.env.example).
 
 | Variable | Purpose |
 | --- | --- |
-| `GROQ_API_KEYS` | Groq LLM pool (grounding, scoring, reasoning). |
-| `GEMINI_API_KEYS` | Gemini pool (personas, critic, summary). Optional; Groq-only works. |
+| `GROQ_API_KEY` | Groq LLM calls (grounding, synthesis, question generation, scoring). |
+| `GEMINI_API_KEY` | Gemini calls (personas, critic, summary). |
 | `COHERE_API_KEY` | Reranking. |
 | `TAVILY_API_KEY` | Web search for fact-checking. |
 | `SERPAPI_API_KEY` | Google Scholar search. |
 | `SUPABASE_URL`, `SUPABASE_SERVICE_KEY` | pgvector store + run/trace persistence. |
+| `FRONTEND_ORIGIN` | Extra CORS origin when the frontend is deployed. |
 | `LANGSMITH_*` | Optional tracing. |
 
 ---
@@ -208,12 +224,12 @@ paperlens/
 │   ├── agents/       # LangGraph nodes: persona, answer, critic, checker
 │   ├── core/         # pipeline, graph state models, schemas
 │   ├── rag/          # parsing, chunking, embedding, pgvector store, scoring, search
-│   ├── eval/         # RAGAS evaluation
-│   ├── utils/        # LLM key pools + prompt helpers
-│   └── config/       # model routing + YAML prompts
-├── eval/             # (RAGAS lives under app/eval)
+│   ├── utils/        # LLM client resolution + prompt helpers
+│   ├── config/       # model routing + YAML prompts
+│   └── service.py    # shared ingest + review orchestration
 web/                  # Next.js frontend (App Router) + demo mode
 benchmark/            # evaluation dataset + runner scripts
+docs/                 # architecture report + interview handbook (LaTeX + PDF)
 supabase_*.sql        # database schema + migrations
 streamlit_app.py      # legacy Streamlit entry point
 requirements.txt
@@ -225,5 +241,6 @@ requirements.txt
 
 - Judges only what is *in* the paper — it cannot assess novelty against unseen prior work.
 - Fact-check quality depends on live search availability (Tavily / ArXiv / Scholar).
-- Free-tier LLM rate limits pace real runs; the key pools and batching mitigate this.
+- Free-tier LLM rate limits pace real runs; request pacing and batched answering
+  mitigate this, but a full review still takes minutes.
 - OCR requires a local Tesseract install.

@@ -55,8 +55,6 @@ playwright-report/
 
 # ── PDFs, images & generated data (kept out of git) ─
 *.pdf
-# the handbook + report are deliverables, not build output
-!docs/*.pdf
 image/
 benchmark/data/pdfs/
 benchmark/results/
@@ -66,8 +64,8 @@ benchmark/reports/metrics_summary.json
 benchmark/reports/rubric_scores.json
 
 # ── Local docs ─────────────────────────────────────
-# agent plans & design specs — internal scratch
-docs/superpowers/
+# architecture report, interview handbook, agent plans & specs — kept local
+docs/
 
 # ── Misc scratch ───────────────────────────────────
 test.py
